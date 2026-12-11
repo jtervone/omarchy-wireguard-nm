@@ -43,17 +43,55 @@ function parseConnections(raw) {
   return rows
 }
 
-// Last "Error: ..." line from nmcli stderr, trimmed for display.
+// The reason nmcli gives for a failed up/down, trimmed for display. nmcli
+// translates its messages, so this can't rely on the English "Error:" prefix:
+// it prefers an "Error:" line, else takes the first line (nmcli prints the
+// error before any "Hint:" line), and drops one leading "Word:" label.
 function errorReason(stderr) {
-  var lines = String(stderr || "").split("\n").filter(function(l) { return l.trim() !== "" })
-  var pick = ""
-  for (var i = 0; i < lines.length; i++) if (/^Error:/.test(lines[i])) pick = lines[i]
-  if (!pick && lines.length) pick = lines[lines.length - 1]
-  pick = pick.replace(/^Error:\s*/, "").replace(/^Connection activation failed:\s*/, "")
+  var lines = String(stderr || "").split("\n").map(function(l) { return l.trim() })
+    .filter(function(l) { return l !== "" })
+  if (!lines.length) return ""
+  var pick = lines[0]
+  for (var i = 0; i < lines.length; i++) if (/^Error:/.test(lines[i])) { pick = lines[i]; break }
+  pick = pick.replace(/^[^\s:]{1,24}:\s+/, "").replace(/^Connection activation failed:\s*/, "")
   return pick.slice(0, MAX_REASON)
 }
 
 function indexOfUuid(rows, uuid) {
   for (var i = 0; i < rows.length; i++) if (rows[i].uuid === uuid) return i
   return -1
+}
+
+// The bar makes one widget per monitor. They share this library, so one of
+// them, the owner, runs `nmcli monitor` and tells the rest when to refresh.
+// A member is any object with becomeMonitorOwner() and scheduleRefresh().
+var _members = []
+var _owner = null
+
+function _elect() {
+  if (_owner || !_members.length) return
+  _owner = _members[0]
+  _owner.becomeMonitorOwner()
+}
+
+function joinMonitor(member) {
+  if (_members.indexOf(member) < 0) _members.push(member)
+  _elect()
+}
+
+function leaveMonitor(member) {
+  var i = _members.indexOf(member)
+  if (i >= 0) _members.splice(i, 1)
+  if (_owner === member) { _owner = null; _elect() }
+}
+
+function notifyChanged() {
+  for (var i = 0; i < _members.length; i++) _members[i].scheduleRefresh()
+}
+
+// Delay before restarting a monitor that exited: 5s, doubling, capped at 60s.
+// After MAX_MONITOR_FAILURES restarts in a row without output it stops trying.
+var MAX_MONITOR_FAILURES = 5
+function monitorRestartDelay(failures) {
+  return Math.min(5000 * Math.pow(2, Math.max(0, failures - 1)), 60000)
 }

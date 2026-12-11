@@ -72,17 +72,45 @@ Panel {
     }
   }
 
-  // NetworkManager pushes a line for every state change; coalesce them.
+  // NetworkManager pushes a line for every state change. Only one widget (of
+  // one per monitor) runs `nmcli monitor`; Model.js tells the others. Every
+  // widget coalesces the burst of lines into one refresh.
+  property bool monitorOwner: false
+  property int monitorFailures: 0
+  function becomeMonitorOwner() { monitorOwner = true; monitorProc.running = true }
+  function scheduleRefresh() { debounce.restart() }
+
   Process {
     id: monitorProc
     command: ["nmcli", "monitor"]
-    running: true
-    stdout: SplitParser { onRead: function(_line) { debounce.restart() } }
-    onExited: monitorRestart.start()
+    stdout: SplitParser {
+      onRead: function(_line) {
+        root.monitorFailures = 0
+        Model.notifyChanged()
+      }
+    }
+    onExited: {
+      if (!root.monitorOwner) return
+      root.monitorFailures++
+      if (root.monitorFailures > Model.MAX_MONITOR_FAILURES) {
+        console.warn("jtervone.wireguard: nmcli monitor keeps exiting; giving up until the plugin reloads")
+        return
+      }
+      monitorRestart.interval = Model.monitorRestartDelay(root.monitorFailures)
+      monitorRestart.start()
+    }
   }
-  Timer { id: monitorRestart; interval: 5000; onTriggered: monitorProc.running = true }
+  Timer { id: monitorRestart; onTriggered: if (root.monitorOwner) monitorProc.running = true }
   Timer { id: debounce; interval: 300; onTriggered: root.refresh() }
-  Component.onCompleted: refresh()
+  Component.onCompleted: {
+    Model.joinMonitor(root)
+    refresh()
+  }
+  Component.onDestruction: {
+    monitorOwner = false
+    monitorProc.running = false
+    Model.leaveMonitor(root)
+  }
 
   function toggleConnection(conn) {
     if (!conn || busy) return
@@ -182,10 +210,11 @@ Panel {
           id: hero
           width: parent.width
           title: root.anyActive ? root.activeNames : strings.t("title")
+          // PanelHero upper-cases meta itself.
           meta: root.anyActive
             ? (root.activeConnections.length > 1
                 ? strings.tn("activeCount", root.activeConnections.length).arg(Commons.I18n.formatNumber(root.activeConnections.length))
-                : strings.t("connected")).toUpperCase()
+                : strings.t("connected"))
             : strings.t("notConnected")
           foreground: root.bar.foreground
           fontFamily: root.bar.fontFamily
