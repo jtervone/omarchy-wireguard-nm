@@ -2,6 +2,8 @@
 
 WireGuard connections from NetworkManager in the [Omarchy](https://omarchy.org) bar, styled like the built-in Wi-Fi panel.
 
+![WireGuard panel](docs/screenshot.png)
+
 - Bar icon lights up while any WireGuard tunnel is up; the tooltip names it.
 - Click it for a panel listing every WireGuard profile NetworkManager knows, each with its own switch.
 - Click a row (or press Enter) to bring that tunnel up or down. Failures show NetworkManager's reason inline.
