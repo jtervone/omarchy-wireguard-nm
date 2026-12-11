@@ -2,7 +2,7 @@
 
 WireGuard connections from NetworkManager in the [Omarchy](https://omarchy.org) bar, styled like the built-in Wi-Fi panel.
 
-![WireGuard panel](docs/screenshot.png)
+![WireGuard panel](preview.png)
 
 - Bar icon lights up while any WireGuard tunnel is up; the tooltip names it.
 - Click it for a panel listing every WireGuard profile NetworkManager knows, each with its own switch.
@@ -16,13 +16,26 @@ Unlike `wg-quick`-based tools, this manages the profiles NetworkManager already 
 ## Requirements
 
 - Omarchy 4 (the Quickshell bar)
-- NetworkManager with WireGuard profiles
+- NetworkManager, with `nmcli` on the `PATH` (installed with Omarchy)
+- At least one NetworkManager WireGuard profile (see below)
+
+There are no other dependencies: the plugin is QML only and calls `nmcli` for everything. It does not need `wireguard-tools` or `wg-quick`, and never reads or stores keys.
 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/jtervone/omarchy-wireguard
+omarchy plugin add https://github.com/jtervone/omarchy-wireguard --enable
 ```
+
+Without `--enable`, enable it later with `omarchy plugin enable jtervone.wireguard`.
+
+## Remove
+
+```bash
+omarchy plugin remove jtervone.wireguard
+```
+
+This takes the widget off the bar and deletes the plugin folder. Your WireGuard profiles stay in NetworkManager untouched.
 
 ## Adding a tunnel
 
