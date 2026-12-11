@@ -1,4 +1,4 @@
-# omarchy-wireguard
+# omarchy-wireguard-nm
 
 WireGuard connections from NetworkManager in the [Omarchy](https://omarchy.org) bar, styled like the built-in Wi-Fi panel.
 
@@ -24,7 +24,7 @@ There are no other dependencies: the plugin is QML only and calls `nmcli` for ev
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/jtervone/omarchy-wireguard --enable
+omarchy plugin add https://github.com/jtervone/omarchy-wireguard-nm --enable
 ```
 
 Without `--enable`, enable it later with `omarchy plugin enable jtervone.wireguard`.
