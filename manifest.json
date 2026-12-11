@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jtervone.wireguard",
-  "name": "WireGuard",
+  "name": "WireGuard (NetworkManager)",
   "version": "1.0.0",
   "author": "jtervone",
   "description": "List and toggle NetworkManager WireGuard connections from the bar",
