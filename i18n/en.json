@@ -1,0 +1,15 @@
+{
+  "title": "WireGuard",
+  "tooltip": "WireGuard VPN",
+  "tooltipActive": "VPN: %1",
+  "connected": "Connected",
+  "connecting": "Connecting…",
+  "disconnecting": "Disconnecting…",
+  "failed": "Failed",
+  "notConnected": "Not connected",
+  "activeCount": { "one": "%1 tunnel up", "other": "%1 tunnels up" },
+  "connections": "Connections",
+  "empty": "No WireGuard connections",
+  "emptyHint": "Import one with: nmcli connection import type wireguard file <file.conf>",
+  "refresh": "Refresh"
+}

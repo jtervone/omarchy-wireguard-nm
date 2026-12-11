@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "jtervone.wireguard",
+  "name": "WireGuard",
+  "version": "1.0.0",
+  "author": "jtervone",
+  "description": "List and toggle NetworkManager WireGuard connections from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "WireGuard",
+    "description": "List and toggle NetworkManager WireGuard connections",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/jtervone/omarchy-wireguard"
+}

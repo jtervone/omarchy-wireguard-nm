@@ -1,0 +1,15 @@
+{
+  "title": "WireGuard",
+  "tooltip": "WireGuard-VPN",
+  "tooltipActive": "VPN: %1",
+  "connected": "Yhdistetty",
+  "connecting": "Yhdistetään…",
+  "disconnecting": "Katkaistaan…",
+  "failed": "Epäonnistui",
+  "notConnected": "Ei yhteyttä",
+  "activeCount": { "one": "%1 tunneli päällä", "other": "%1 tunnelia päällä" },
+  "connections": "Yhteydet",
+  "empty": "Ei WireGuard-yhteyksiä",
+  "emptyHint": "Tuo yhteys: nmcli connection import type wireguard file <tiedosto.conf>",
+  "refresh": "Päivitä"
+}

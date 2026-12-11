@@ -1,0 +1,41 @@
+# omarchy-wireguard
+
+WireGuard connections from NetworkManager in the [Omarchy](https://omarchy.org) bar, styled like the built-in Wi-Fi panel.
+
+- Bar icon lights up while any WireGuard tunnel is up; the tooltip names it.
+- Click it for a panel listing every WireGuard profile NetworkManager knows, each with its own switch.
+- Click a row (or press Enter) to bring that tunnel up or down. Failures show NetworkManager's reason inline.
+- Follows `nmcli monitor`, so tunnels toggled elsewhere show up immediately.
+- Keyboard: `j`/`k` or arrows to move, `Enter` to toggle, `r` to refresh, `Esc` to close, `Tab` to the next panel.
+- English and Finnish; follows the Omarchy language setting.
+
+Unlike `wg-quick`-based tools, this manages the profiles NetworkManager already has, so tunnels imported with `nmcli` work as they are.
+
+## Requirements
+
+- Omarchy 4 (the Quickshell bar)
+- NetworkManager with WireGuard profiles
+
+## Install
+
+```bash
+omarchy plugin add https://github.com/jtervone/omarchy-wireguard
+```
+
+## Adding a tunnel
+
+```bash
+nmcli connection import type wireguard file ~/path/to/wg0.conf
+```
+
+It appears in the panel right away. To keep a tunnel off until you switch it on:
+
+```bash
+nmcli connection modify wg0 connection.autoconnect no
+```
+
+If the tunnel only routes some networks (split tunnel), leave out the `DNS =` line from the `.conf`, or NetworkManager sends every DNS lookup into the tunnel and nothing resolves.
+
+## License
+
+MIT
