@@ -27,12 +27,12 @@ There are no other dependencies: the plugin is QML only and calls `nmcli` for ev
 omarchy plugin add https://github.com/jtervone/omarchy-wireguard-nm --enable
 ```
 
-Without `--enable`, enable it later with `omarchy plugin enable jtervone.wireguard`.
+Without `--enable`, enable it later with `omarchy plugin enable jtervone.wireguard-nm`.
 
 ## Remove
 
 ```bash
-omarchy plugin remove jtervone.wireguard
+omarchy plugin remove jtervone.wireguard-nm
 ```
 
 This takes the widget off the bar and deletes the plugin folder. Your WireGuard profiles stay in NetworkManager untouched.

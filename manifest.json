@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "jtervone.wireguard",
+  "id": "jtervone.wireguard-nm",
   "name": "WireGuard (NetworkManager)",
   "version": "1.0.0",
   "author": "jtervone",

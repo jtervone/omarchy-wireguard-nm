@@ -12,8 +12,8 @@ import "Model.js" as Model
 // panel listing every WireGuard profile. Click (or Enter) on a row toggles it.
 Panel {
   id: root
-  moduleName: "jtervone.wireguard"
-  ipcTarget: "jtervone.wireguard"
+  moduleName: "jtervone.wireguard-nm"
+  ipcTarget: "jtervone.wireguard-nm"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
@@ -93,7 +93,7 @@ Panel {
       if (!root.monitorOwner) return
       root.monitorFailures++
       if (root.monitorFailures > Model.MAX_MONITOR_FAILURES) {
-        console.warn("jtervone.wireguard: nmcli monitor keeps exiting; giving up until the plugin reloads")
+        console.warn("jtervone.wireguard-nm: nmcli monitor keeps exiting; giving up until the plugin reloads")
         return
       }
       monitorRestart.interval = Model.monitorRestartDelay(root.monitorFailures)
